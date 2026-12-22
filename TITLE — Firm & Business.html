@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TITLE — Firm & Business | Creative & Corporate Studio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            DEFAULT: '#0B0D10',
+                            900: '#101318',
+                            850: '#151921',
+                            800: '#1C222D',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#E6C86E',
+                            dark: '#B59224',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0D10;
+            color: #F8FAFC;
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 75% 25%, rgba(212, 175, 55, 0.14) 0%, rgba(11, 13, 16, 0) 55%);
+        }
+        .glass-card {
+            background: rgba(21, 25, 33, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+        .gold-shadow {
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.3);
+        }
+        /* Smooth modal animation */
+        .modal-enter {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian overflow-x-hidden">
+
+    <!-- ================= 1. STICKY NAVIGATION BAR ================= -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-light to-gold-dark flex items-center justify-center text-obsidian shadow-lg">
+                        <span class="font-serif font-bold text-xl">T</span>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-serif text-xl font-bold tracking-wider text-white group-hover:text-gold transition">TITLE<span class="text-gold">.</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-gray-400 mt-1">Firm & Business</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-sm font-medium text-gray-300 hover:text-gold transition">Services</a>
+                    <a href="#portfolio" class="text-sm font-medium text-gray-300 hover:text-gold transition">Portfolio</a>
+                    <a href="#process" class="text-sm font-medium text-gray-300 hover:text-gold transition">Process</a>
+                    <a href="#packages" class="text-sm font-medium text-gray-300 hover:text-gold transition">Packages</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-gold transition">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-gold hover:bg-gold-light text-obsidian text-sm font-bold transition gold-shadow inline-flex items-center space-x-2">
+                        <span>Book a Consultation</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#services" class="mobile-link block py-2.5 text-base font-medium text-gray-200 hover:text-gold">Services</a>
+            <a href="#portfolio" class="mobile-link block py-2.5 text-base font-medium text-gray-200 hover:text-gold">Portfolio</a>
+            <a href="#process" class="mobile-link block py-2.5 text-base font-medium text-gray-200 hover:text-gold">Process</a>
+            <a href="#packages" class="mobile-link block py-2.5 text-base font-medium text-gray-200 hover:text-gold">Packages</a>
+            <a href="#contact" class="mobile-link block py-2.5 text-base font-medium text-gray-200 hover:text-gold">Contact</a>
+            <a href="#contact" class="mobile-link mt-4 w-full text-center px-5 py-3 rounded-xl bg-gold text-obsidian font-bold block">
+                Book a Consultation
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= 2. HERO SECTION ================= -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden hero-glow">
+        <!-- Subtle Background Texture / Fallback -->
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+            <img src="https://placehold.co/1920x1080/0B0D10/1C222D?text=CINEMATIC+CORPORATE+STUDIO"
+                 onerror="this.style.display='none'"
+                 alt="Studio Background"
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/5 border border-gold/30 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Executive Strategy • Film • Digital</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.08] mb-6">
+                    Where Corporate <span class="text-gold italic">Vision</span> Meets Cinematic Execution.
+                </h1>
+
+                <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-10 max-w-2xl font-light">
+                    TITLE — Firm & Business partners with ambitious founders and global enterprises to craft market-defining brand strategies, commercial films, and high-converting digital experiences.
+                </p>
+
+                <!-- Primary & Secondary CTAs -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="px-8 py-4 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-center transition transform hover:-translate-y-0.5 gold-shadow flex items-center justify-center space-x-2">
+                        <span>Start a Project</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 text-white font-semibold text-center transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-play text-gold text-xs"></i>
+                        <span>Explore Portfolio</span>
+                    </a>
+                </div>
+
+                <!-- Key Stats -->
+                <div class="mt-16 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-2xl">
+                    <div>
+                        <p class="text-3xl sm:text-4xl font-bold text-white">320+</p>
+                        <p class="text-xs uppercase tracking-widest text-gray-400 mt-1">Projects Delivered</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl sm:text-4xl font-bold text-gold">99.2%</p>
+                        <p class="text-xs uppercase tracking-widest text-gray-400 mt-1">Client Satisfaction</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl sm:text-4xl font-bold text-white">12+</p>
+                        <p class="text-xs uppercase tracking-widest text-gray-400 mt-1">Years Experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 3. SERVICES SECTION ================= -->
+    <section id="services" class="py-24 bg-obsidian-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.22em]">What We Do</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-3 mb-4">Core Firm Capabilities</h2>
+                <p class="text-gray-400">Integrated business consulting and creative film production designed to accelerate growth and elevate brand authority.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="glass-card rounded-2xl p-8 transition duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-chess-knight text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Corporate Strategy</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Go-to-market planning, investor pitch positioning, brand architecture, and executive growth roadmaps tailored for scale.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card rounded-2xl p-8 transition duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-gem text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Brand Identity</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Timeless visual systems, bespoke typography, logo suites, and comprehensive brand guidelines that command market respect.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card rounded-2xl p-8 transition duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-clapperboard text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Commercial Film & Video</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Broadcast commercials, brand documentaries, executive keynotes, and high-converting social ads produced in crisp 4K.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card rounded-2xl p-8 transition duration-300 hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-gold/15 border border-gold/30 text-gold flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-laptop-code text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Digital Web Solutions</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Responsive flagship websites, interactive product showcases, and performance-optimized web platforms built to convert.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. FILTERABLE PORTFOLIO GRID ================= -->
+    <section id="portfolio" class="py-24 bg-obsidian border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-gold text-xs font-bold uppercase tracking-[0.22em]">Selected Works</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-3">Portfolio Showcase</h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="portfolio-filters">
+                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gold text-obsidian transition">All</button>
+                    <button data-filter="Business Strategy" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Business Strategy</button>
+                    <button data-filter="Brand & Web" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Brand & Web</button>
+                    <button data-filter="Commercial Film" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 transition">Commercial Film</button>
+                </div>
+            </div>
+
+            <!-- Grid populated via JavaScript -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- ================= 5. 4-STEP PROCESS SECTION ================= -->
+    <section id="process" class="py-24 bg-obsidian-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.22em]">Our Methodology</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-3 mb-4">How We Deliver Excellence</h2>
+                <p class="text-gray-400">A disciplined, transparent workflow engineered to take your vision from boardroom concept to market launch.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <span class="font-serif text-5xl font-bold text-gold/20 block mb-4">01</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Discovery</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">In-depth stakeholder interviews, competitive audits, and clear objective alignment to uncover hidden opportunities.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <span class="font-serif text-5xl font-bold text-gold/20 block mb-4">02</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Strategy</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Creative direction, storyboarding, brand positioning, and technical architecture mapped to measurable KPIs.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <span class="font-serif text-5xl font-bold text-gold/20 block mb-4">03</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Production</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Precision execution across film shoots, post-production editing, brand design, and responsive web engineering.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 relative">
+                    <span class="font-serif text-5xl font-bold text-gold/20 block mb-4">04</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Launch</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Final master delivery, deployment, quality assurance, and strategic rollout support to maximize impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. PACKAGES / PRICING TIERS ================= -->
+    <section id="packages" class="py-24 bg-obsidian border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.22em]">Investment Tiers</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-3 mb-4">Structured Packages</h2>
+                <p class="text-gray-400">Clear deliverables and executive-grade execution. Choose a tier below to pre-fill your custom inquiry.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Starter Tier -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col justify-between transition">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold uppercase tracking-wider text-gray-200">Starter</span>
+                        <h3 class="text-2xl font-bold text-white mt-4 mb-2">Foundation Launch</h3>
+                        <p class="text-sm text-gray-400 mb-6">Essential brand positioning and digital presence for growing ventures.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-white">$1,800</span>
+                            <span class="text-gray-400 text-sm"> / project</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Brand Strategy Brief & Audit</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Core Visual Identity Refresh</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>60-Second Promo Video Edit</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Responsive Landing Page</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>2 Revision Rounds</span></li>
+                        </ul>
+                    </div>
+                    <button type="button" data-package="Starter ($1,800)" class="select-package-btn w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold transition">
+                        Choose Starter
+                    </button>
+                </div>
+
+                <!-- Growth Tier (Featured) -->
+                <div class="relative rounded-2xl p-8 flex flex-col justify-between bg-obsidian-850 border-2 border-gold shadow-2xl transform lg:-translate-y-4">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold text-obsidian text-xs font-extrabold uppercase tracking-widest">
+                        Recommended
+                    </div>
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-gold/20 text-xs font-bold uppercase tracking-wider text-gold">Growth</span>
+                        <h3 class="text-2xl font-bold text-white mt-4 mb-2">Brand & Film Accelerator</h3>
+                        <p class="text-sm text-gray-300 mb-6">Complete corporate identity, flagship commercial film, and web platform.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-white">$4,500</span>
+                            <span class="text-gray-400 text-sm"> / project</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-200 mb-8">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Full Corporate Strategy Roadmap</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Complete Brand Guidelines & Assets</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>2-Minute 4K Commercial Film + VO</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Multi-Section Web Solution</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Dedicated Producer & 4 Revisions</span></li>
+                        </ul>
+                    </div>
+                    <button type="button" data-package="Growth ($4,500)" class="select-package-btn w-full py-3.5 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold transition gold-shadow">
+                        Choose Growth
+                    </button>
+                </div>
+
+                <!-- Enterprise Tier -->
+                <div class="glass-card rounded-2xl p-8 flex flex-col justify-between transition">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold uppercase tracking-wider text-gray-200">Enterprise</span>
+                        <h3 class="text-2xl font-bold text-white mt-4 mb-2">Executive Retainer / Custom</h3>
+                        <p class="text-sm text-gray-400 mb-6">Tailored multi-market campaigns, documentary suites, and ongoing advisory.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-white">Custom</span>
+                            <span class="text-gray-400 text-sm"> / scope</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Dedicated Strategy & Creative Team</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Flagship Documentary & Ad Suite</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Full-Scale Web & Platform Build</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Global Commercial Licensing</span></li>
+                            <li class="flex items-start"><i class="fa-solid fa-check text-gold mt-1 mr-3"></i><span>Priority Turnaround & SLA</span></li>
+                        </ul>
+                    </div>
+                    <button type="button" data-package="Enterprise (Custom)" class="select-package-btn w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold transition">
+                        Request Enterprise
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7. CLIENT TESTIMONIALS ================= -->
+    <section class="py-24 bg-obsidian-900 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.22em]">Client Endorsements</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-3">Trusted by Leaders</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex text-gold text-sm mb-4 space-x-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">"TITLE transformed our brand narrative and delivered a commercial film that helped us secure our largest institutional partnership to date."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-gold/20 text-gold font-bold flex items-center justify-center">K</div>
+                        <div>
+                            <p class="text-sm font-bold text-white">Kwame Boateng</p>
+                            <p class="text-xs text-gray-400">Managing Director, Meridian Capital</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex text-gold text-sm mb-4 space-x-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">"Rarely do you find a firm that understands both high-level business strategy and cinematic visual craft. Truly exceptional work."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-gold/20 text-gold font-bold flex items-center justify-center">S</div>
+                        <div>
+                            <p class="text-sm font-bold text-white">Sarah Jenkins</p>
+                            <p class="text-xs text-gray-400">CMO, Lumina Ventures</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex text-gold text-sm mb-4 space-x-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">"From our new web flagship to the launch campaign film, every milestone was hit on schedule with remarkable attention to detail."</p>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-gold/20 text-gold font-bold flex items-center justify-center">D</div>
+                        <div>
+                            <p class="text-sm font-bold text-white">Daniel Osei</p>
+                            <p class="text-xs text-gray-400">Founder, Vanguard Logistics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 8. CONTACT & CUSTOM OFFER FORM ================= -->
+    <section id="contact" class="py-24 bg-obsidian border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-gold/25">
+                <div class="text-center mb-10">
+                    <span class="text-gold text-xs font-bold uppercase tracking-[0.22em]">Get In Touch</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">Book a Consultation</h2>
+                    <p class="text-gray-400 text-sm">Share your goals below. Our partners respond to every inquiry within one business day.</p>
+                </div>
+
+                <form id="contact-form" novalidate class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="fullName" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Full Name *</label>
+                            <input id="fullName" name="fullName" type="text" placeholder="Jane Doe"
+                                   class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold transition">
+                            <p class="error-msg hidden text-xs text-red-400 mt-1.5"></p>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Work Email *</label>
+                            <input id="email" name="email" type="email" placeholder="jane@company.com"
+                                   class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold transition">
+                            <p class="error-msg hidden text-xs text-red-400 mt-1.5"></p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="company" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Company / Brand</label>
+                            <input id="company" name="company" type="text" placeholder="Acme Corp"
+                                   class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold transition">
+                        </div>
+                        <div>
+                            <label for="packageSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Selected Package</label>
+                            <select id="packageSelect" name="package"
+                                    class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/10 text-white focus:outline-none focus:border-gold transition">
+                                <option value="Custom Consultation">General Consultation</option>
+                                <option value="Starter ($1,800)">Starter ($1,800)</option>
+                                <option value="Growth ($4,500)">Growth ($4,500)</option>
+                                <option value="Enterprise (Custom)">Enterprise (Custom)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2">Project Brief & Goals *</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tell us about your objectives, timeline, and desired deliverables..."
+                                  class="w-full px-4 py-3 rounded-xl bg-obsidian-900 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-gold transition"></textarea>
+                        <p class="error-msg hidden text-xs text-red-400 mt-1.5"></p>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gold hover:bg-gold-light text-obsidian font-bold text-base transition gold-shadow">
+                        Submit Consultation Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 9. FOOTER ================= -->
+    <footer class="bg-obsidian-900 border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded bg-gold flex items-center justify-center text-obsidian font-serif font-bold">T</div>
+                <div>
+                    <p class="font-serif text-base font-bold text-white leading-none">TITLE — Firm & Business</p>
+                    <p class="text-xs text-gray-500 mt-1">© 2026 TITLE Firm & Business. All rights reserved.</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-5 text-gray-400">
+                <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition">
+                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                </a>
+                <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                </a>
+                <a href="#" aria-label="X / Twitter" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition">
+                    <i class="fa-brands fa-x-twitter text-sm"></i>
+                </a>
+                <a href="#" aria-label="Vimeo" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-obsidian flex items-center justify-center transition">
+                    <i class="fa-brands fa-vimeo-v text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= PORTFOLIO PROJECT MODAL ================= -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="glass-card max-w-2xl w-full rounded-2xl overflow-hidden border border-gold/40 shadow-2xl modal-enter">
+            <div class="relative h-60 sm:h-72 bg-obsidian-900">
+                <img id="modal-img" src="" alt="Project Preview" class="w-full h-full object-cover">
+                <button id="close-modal" aria-label="Close Modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <span id="modal-category" class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-gold text-obsidian text-xs font-bold uppercase tracking-wider"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mb-1"></h3>
+                <p id="modal-client" class="text-sm text-gold font-medium mb-4"></p>
+                <p id="modal-desc" class="text-gray-300 text-sm leading-relaxed mb-6"></p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#contact" id="modal-inquire-btn" class="px-6 py-3 rounded-xl bg-gold hover:bg-gold-light text-obsidian text-sm font-bold transition">
+                        Inquire About Similar Project
+                    </a>
+                    <button id="close-modal-btn" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CONFIRMATION TOAST ================= -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-xl bg-obsidian-850 border border-gold/50 shadow-2xl p-4 flex items-start space-x-3">
+        <div class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p class="text-sm font-bold text-white">Request Received</p>
+            <p id="toast-message" class="text-xs text-gray-300 mt-0.5">Our team will contact you within 24 hours.</p>
+        </div>
+    </div>
+
+    <!-- ================= VANILLA JAVASCRIPT ================= -->
+    <script>
+        // --- Portfolio Data ---
+        const projects = [
+            {
+                title: "Aether Series B Positioning",
+                category: "Business Strategy",
+                client: "Aether FinTech Group",
+                image: "https://placehold.co/800x500/151921/D4AF37?text=BUSINESS+STRATEGY",
+                desc: "Comprehensive market repositioning, investor deck architecture, and executive narrative that supported a successful $18M Series B funding round."
+            },
+            {
+                title: "Obsidian Watch Commercial",
+                category: "Commercial Film",
+                client: "Chronos Atelier",
+                image: "https://placehold.co/800x500/101318/E6C86E?text=COMMERCIAL+FILM",
+                desc: "A 90-second flagship 4K commercial featuring macro cinematography, custom sound design, and global broadcast licensing."
+            },
+            {
+                title: "Meridian Digital Flagship",
+                category: "Brand & Web",
+                client: "Meridian Logistics",
+                image: "https://placehold.co/800x500/1C222D/FFFFFF?text=BRAND+%26+WEB",
+                desc: "End-to-end brand identity overhaul and responsive corporate website that increased qualified enterprise leads by 145%."
+            },
+            {
+                title: "Future of Energy Documentary",
+                category: "Commercial Film",
+                client: "NovaGrid Renewables",
+                image: "https://placehold.co/800x500/0B0D10/D4AF37?text=BRAND+DOCUMENTARY",
+                desc: "A compelling 4-minute documentary capturing clean-energy infrastructure projects and the communities transformed by sustainable power."
+            },
+            {
+                title: "Vanguard Expansion Roadmap",
+                category: "Business Strategy",
+                client: "Vanguard Holdings",
+                image: "https://placehold.co/800x500/151921/CBD5E1?text=GROWTH+ROADMAP",
+                desc: "Cross-border market entry strategy, pricing model optimization, and brand portfolio consolidation across three regions."
+            },
+            {
+                title: "Lumina Luxury Identity",
+                category: "Brand & Web",
+                client: "Lumina Skincare",
+                image: "https://placehold.co/800x500/101318/D4AF37?text=LUXURY+IDENTITY",
+                desc: "Bespoke packaging system, visual design language, and editorial web experience crafted for a direct-to-consumer luxury launch."
+            }
+        ];
+
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('project-modal');
+        const closeModalElements = [
+            document.getElementById('close-modal'),
+            document.getElementById('close-modal-btn'),
+            document.getElementById('modal-inquire-btn')
+        ];
+
+        // --- Render Portfolio Cards ---
+        function renderPortfolio(filter = 'all') {
+            portfolioGrid.innerHTML = '';
+            const items = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+            items.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'glass-card rounded-2xl overflow-hidden group cursor-pointer transition duration-300 hover:-translate-y-1';
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden bg-obsidian-900">
+                        <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition flex items-center justify-center">
+                            <span class="w-12 h-12 rounded-full bg-gold/90 text-obsidian flex items-center justify-center scale-90 group-hover:scale-100 transition shadow-lg">
+                                <i class="fa-solid fa-expand text-sm"></i>
+                            </span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/75 text-gold text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm">
+                            ${project.category}
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-white group-hover:text-gold transition mb-1">${project.title}</h3>
+                        <p class="text-xs text-gray-400">${project.client}</p>
+                    </div>
+                `;
+                card.addEventListener('click', () => openModal(project));
+                portfolioGrid.appendChild(card);
+            });
+        }
+
+        // --- Filter Interaction ---
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gold', 'text-obsidian');
+                    b.classList.add('bg-white/5', 'text-gray-300');
+                });
+                btn.classList.remove('bg-white/5', 'text-gray-300');
+                btn.classList.add('bg-gold', 'text-obsidian');
+                renderPortfolio(btn.dataset.filter);
+            });
+        });
+
+        // --- Modal Logic ---
+        function openModal(project) {
+            document.getElementById('modal-img').src = project.image;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-client').textContent = project.client;
+            document.getElementById('modal-desc').textContent = project.desc;
+            document.getElementById('modal-category').textContent = project.category;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        closeModalElements.forEach(el => el.addEventListener('click', closeModal));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // --- Mobile Navigation Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- Package Selection Pre-Fill ---
+        const packageSelect = document.getElementById('packageSelect');
+        document.querySelectorAll('.select-package-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                packageSelect.value = btn.dataset.package;
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // --- Contact Form Validation & Toast ---
+        const form = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        function showError(input, msg) {
+            const err = input.parentElement.querySelector('.error-msg');
+            if (err) {
+                err.textContent = msg;
+                err.classList.remove('hidden');
+            }
+            input.classList.add('border-red-500');
+        }
+
+        function clearErrors() {
+            form.querySelectorAll('.error-msg').forEach(el => el.classList.add('hidden'));
+            form.querySelectorAll('input, textarea').forEach(el => el.classList.remove('border-red-500'));
+        }
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 4500);
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            clearErrors();
+
+            const name = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let valid = true;
+
+            if (!name.value.trim()) {
+                showError(name, 'Please enter your full name.');
+                valid = false;
+            }
+            if (!emailPattern.test(email.value.trim())) {
+                showError(email, 'Please enter a valid email address.');
+                valid = false;
+            }
+            if (message.value.trim().length < 10) {
+                showError(message, 'Please share a brief overview (at least 10 characters).');
+                valid = false;
+            }
+
+            if (valid) {
+                showToast(`Thank you, ${name.value.trim()}! Your inquiry for "${packageSelect.value}" has been received.`);
+                form.reset();
+            }
+        });
+
+        // Initial Render
+        renderPortfolio('all');
+    </script>
+</body>
+</html>
